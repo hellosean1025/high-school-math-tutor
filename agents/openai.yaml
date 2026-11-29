@@ -1,0 +1,4 @@
+interface:
+  display_name: "拾题集 · 高中数学学习助手"
+  short_description: "结合课本讲清解法，按知识点整理错题，找到下一步该复习的内容"
+  default_prompt: "请用 $high-school-math-tutor 结合课本讲解我发的题目，指出用到了哪个知识点，再给我一道变式练习。"

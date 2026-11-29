@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#193e34"><title>拾题集 · 高中数学错题本</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23193e34'/%3E%3Ctext x='8' y='30' font-size='30' fill='%23eee2b9'%3EΣ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/katex/katex.min.css"><link rel="stylesheet" href="/style.css">
+<script defer src="/katex/katex.min.js"></script><script defer src="/knowledge.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><span class="brandbook">Σ</span><div><strong>拾题集</strong><small>高中数学错题本</small></div></div>
+  <div class="sidebody"><div class="navlabel">学习空间</div>
+  <button class="nav active" id="overview"><i data-icon="grid"></i>错题总览</button>
+  <button class="nav" id="navknowledge"><i data-icon="book"></i>错题洞察分析</button>
+  <button class="nav" id="navguide"><i data-icon="import"></i>导入指南</button>
+  <div class="side-rule"></div><div class="navlabel">错题分类</div><nav id="chapters"></nav></div>
+  <div class="local"><span class="online"></span>本地存储<i data-icon="drive"></i></div>
+</aside>
+<div id="shade" hidden></div>
+<main>
+  <header><div class="crumb"><button class="iconbtn mobile" id="menu" aria-label="打开导航"><i data-icon="menu"></i></button><i data-icon="book"></i><span>学习空间</span><b>/</b><strong>错题总览</strong></div><span class="today"><i data-icon="calendar"></i><span id="today"></span></span></header>
+  <div class="bodywrap" id="overviewpage">
+  <section class="hero"><div class="hero-copy"><div class="subject"><span></span>高中数学</div><h1>我的错题本</h1><p>回看题目与解析，写下自己的订正思路。</p><button class="primary" id="heroimport"><i data-icon="plus"></i>导入错题</button></div>
+  <canvas id="graph" aria-label="抛物线与直线交于 A、B 两点的示意图" role="img"></canvas></section>
+  <section class="stats" aria-label="当前题库统计">
+    <article><div class="metric-icon mint"><i data-icon="notebook"></i></div><div><span id="countlabel">收录错题</span><div class="metric"><strong id="total">—</strong><small>道</small></div></div></article>
+    <article><div class="metric-icon sand"><i data-icon="layers"></i></div><div><span>涉及章节</span><div class="metric"><strong id="topics">—</strong><small>个</small></div></div></article>
+    <article><div class="metric-icon peach"><i data-icon="repeat"></i></div><div><span>重复错误</span><div class="metric"><strong id="times">—</strong><small>次</small></div></div></article>
+  </section>
+  <section class="collection">
+    <div class="section-title"><div class="heading"><span></span><h2>错题列表</h2></div><label class="sort"><i data-icon="sort"></i><select id="sort" aria-label="排序方式"><option value="date">最近错题</option><option value="repeat">重复最多</option><option value="updated">最近更新</option></select><i data-icon="down"></i></label></div>
+    <div class="listbox"><div class="toolbar"><div class="tabs" aria-label="切换题库"><button id="mine">我的错题</button><button id="demo">示例题库</button></div><label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="搜索题目、知识点或教材" aria-label="搜索题目、知识点或教材"></label></div>
+    <div class="tablehead entrygrid"><span>题目名称</span><span class="chapter-head">所属章节</span><span>相关知识点</span><span class="date">错题时间</span><span class="repeat">重复错误</span><span></span></div>
+    <div id="rows" aria-live="polite">正在读取错题…</div><div class="foot" id="foot"></div></div>
+  </section></div>
+  <section class="bodywrap" id="knowledgepage" hidden aria-label="错题洞察分析">
+    <div class="study-heading"><div><div class="subject"><span></span>高中数学</div><h1>错题知识点手册</h1></div>
+      <button class="primary" id="exportstudy" disabled>导出 Markdown</button></div>
+    <div class="study-tools"><div class="tabs" aria-label="知识点来源"><button id="studymine">我的错题</button><button id="studydemo">示例题库</button></div><span id="studycount"></span></div>
+    <article class="study-paper" id="studycontent"></article>
+  </section>
+</main>
+<dialog id="guide"><div class="dialog-top"><div class="metric-icon mint"><i data-icon="import"></i></div><button class="iconbtn close" aria-label="关闭导入指南"><i data-icon="x"></i></button></div><h2>导入错题</h2><p>在 AI 助手中发送以下指令</p>
+<div class="prompt"><p id="prompt">根据high-school-math-tutor skill,  请把新的题目加入这个错题本，按要求逐题整理并导入。</p><button id="copy" class="secondary"><i data-icon="copy"></i>复制指令</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
